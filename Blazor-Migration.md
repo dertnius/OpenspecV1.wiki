@@ -12,6 +12,7 @@ The first three PRs are stacked and reviewed together: each one's base is the on
 | # | Change | Capability | PR | Status | Web tests | Web scenarios (auto / manual / WPF only) | Evidence |
 |---|---|---|---|---|---|---|---|
 | 1 | `add-blazor-web-shell` | `application-shell` | [#1](https://github.com/dertnius/OpenspecV1/pull/1) | In review | 9 passed | 6 / 2 / 7 | [screenshots](https://github.com/dertnius/OpenspecV1/tree/add-blazor-web-shell/re-write/evidence/add-blazor-web-shell) |
+| 2 | `migrate-employee-profile-to-blazor-web` | `employee-profile`, `input-validation` | [#2](https://github.com/dertnius/OpenspecV1/pull/2) | In review | 29 passed | 26 / 0 / 8 (all migrated so far; the 2 shell manual rows are now e2e) | [screenshots](https://github.com/dertnius/OpenspecV1/tree/migrate-employee-profile-to-blazor-web/re-write/evidence/migrate-employee-profile-to-blazor-web) |
 
 ## How a migration is checked
 
