@@ -37,19 +37,21 @@ These are the artifacts a WPF repo needs before an agent can migrate it. The bas
 tests and the decisions are the ones you can't skip: the specs set what to build, the tests prove the specs are true,
 and the decisions let the loop run without asking questions.
 
-| Artifact | Created by | Why it's needed |
-| :---- | :---- | :---- |
-| `AGENTS.md` | `New-WpfMigrationAgentsMd.ps1` | Gives every agent the repo's commands, workflow and limits ("no spec, no code", never push to main) |
-| `docs/wpf-web-migration.md` (playbook) | `New-WpfMigrationAgentsMd.ps1` | The per-capability loop, its gates, stop conditions and lessons, so headless runs follow the same rules |
-| `docs/wpf-inventory.json` | `New-WpfSystemMd.ps1` | Facts from the code with file:line evidence (views, commands, rules, data), so nothing is missed or invented |
-| `docs/system.md` | `New-WpfSystemMd.ps1`, then an agent | Lists the capabilities and known gaps; sets what gets specified and in what order |
-| `openspec/specs/` (baseline specs) | `New-WpfBaselineSpecs.ps1`, `spec-drafter`, review | The behavior contract both apps must meet; every migration change is a delta against it |
-| `docs/spec-trace.md` | `New-WpfBaselineSpecs.ps1`, `spec-drafter` | Proves every inventory item and gap maps to a scenario, and marks which tests pin bugs |
-| `<App>.Tests/` (characterization tests) | `New-WpfCharacterizationTests.ps1`, `test-writer` | Shows the specs match today's WPF behavior, bugs included, so the web app copies real behavior and not guesses |
-| `scenario-coverage.md` and `SpecCoverageTests` | `New-WpfCharacterizationTests.ps1` | A gate that fails when any scenario has neither a test nor a reasoned manual row |
-| Decisions (playbook section 4) | A person | Settles what can't be ported 1:1 (menus, access keys, modal dialogs), so headless runs never stop to ask |
-| Web shell and web `scenario-coverage.md` | First web change | The test harness and coverage gate for the web app, so every migrated scenario is proven there |
-| One OpenSpec change per capability (`migrate-<cap>-to-blazor-web`) | The loop | Holds the spec delta, tasks and evidence for one PR; a person reviews it, merges it, then it's archived |
+Paths are relative to the repo root. `<App>` is the WPF project's name; `<web>/` is the web app's folder.
+
+| Path | Artifact | Created by | Why it's needed |
+| :---- | :---- | :---- | :---- |
+| `AGENTS.md` | Agent rules | `New-WpfMigrationAgentsMd.ps1` | Gives every agent the repo's commands, workflow and limits ("no spec, no code", never push to main) |
+| `docs/system.md` | Capability map and known gaps | `New-WpfSystemMd.ps1`, then an agent | Lists the capabilities and known gaps; sets what gets specified and in what order |
+| `docs/spec-trace.md` | Trace: inventory item to scenario | `New-WpfBaselineSpecs.ps1`, `spec-drafter` | Proves every inventory item and gap maps to a scenario, and marks which tests pin bugs |
+| `docs/wpf-inventory.json` | Facts from the code | `New-WpfSystemMd.ps1` | Facts with file:line evidence (views, commands, rules, data), so nothing is missed or invented |
+| `docs/wpf-web-migration.md` | Playbook | `New-WpfMigrationAgentsMd.ps1` | The per-capability loop, its gates, stop conditions and lessons, so headless runs follow the same rules |
+| `docs/wpf-web-migration.md`, section 4 | Decisions | A person | Settles what can't be ported 1:1 (menus, access keys, modal dialogs), so headless runs never stop to ask |
+| `openspec/specs/` | Baseline specs | `New-WpfBaselineSpecs.ps1`, `spec-drafter`, review | The behavior contract both apps must meet; every migration change is a delta against it |
+| `openspec/changes/migrate-<cap>-to-blazor-web/` | One change per capability | The loop | Holds the spec delta, tasks and evidence for one PR; a person reviews it, merges it, then it's archived |
+| `<App>.Tests/` | Characterization tests | `New-WpfCharacterizationTests.ps1`, `test-writer` | Shows the specs match today's WPF behavior, bugs included, so the web app copies real behavior and not guesses |
+| `<App>.Tests/scenario-coverage.md`, `<App>.Tests/SpecCoverageTests.cs` | WPF coverage gate | `New-WpfCharacterizationTests.ps1` | Fails when any scenario has neither a test nor a reasoned manual row |
+| `<web>/` | Web shell, its tests and `scenario-coverage.md` | First web change | The test harness and coverage gate for the web app, so every migrated scenario is proven there |
 
 ## Where each step is described
 
