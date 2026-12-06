@@ -31,6 +31,26 @@ Before you start, ensure:
 9. **Gate:** a person merges the stacked PRs bottom up (`scripts/merge-stack.sh`). Archive each change after its
    merge, then repeat step 8 until every capability is migrated.
 
+## Artifacts
+
+These are the artifacts a WPF repo needs before an agent can migrate it. The baseline specs, the characterization
+tests and the decisions are the ones you can't skip: the specs set what to build, the tests prove the specs are true,
+and the decisions let the loop run without asking questions.
+
+| Artifact | Created by | Why it's needed |
+| :---- | :---- | :---- |
+| `AGENTS.md` | `New-WpfMigrationAgentsMd.ps1` | Gives every agent the repo's commands, workflow and limits ("no spec, no code", never push to main) |
+| `docs/wpf-web-migration.md` (playbook) | `New-WpfMigrationAgentsMd.ps1` | The per-capability loop, its gates, stop conditions and lessons, so headless runs follow the same rules |
+| `docs/wpf-inventory.json` | `New-WpfSystemMd.ps1` | Facts from the code with file:line evidence (views, commands, rules, data), so nothing is missed or invented |
+| `docs/system.md` | `New-WpfSystemMd.ps1`, then an agent | Lists the capabilities and known gaps; sets what gets specified and in what order |
+| `openspec/specs/` (baseline specs) | `New-WpfBaselineSpecs.ps1`, `spec-drafter`, review | The behavior contract both apps must meet; every migration change is a delta against it |
+| `docs/spec-trace.md` | `New-WpfBaselineSpecs.ps1`, `spec-drafter` | Proves every inventory item and gap maps to a scenario, and marks which tests pin bugs |
+| `<App>.Tests/` (characterization tests) | `New-WpfCharacterizationTests.ps1`, `test-writer` | Shows the specs match today's WPF behavior, bugs included, so the web app copies real behavior and not guesses |
+| `scenario-coverage.md` and `SpecCoverageTests` | `New-WpfCharacterizationTests.ps1` | A gate that fails when any scenario has neither a test nor a reasoned manual row |
+| Decisions (playbook section 4) | A person | Settles what can't be ported 1:1 (menus, access keys, modal dialogs), so headless runs never stop to ask |
+| Web shell and web `scenario-coverage.md` | First web change | The test harness and coverage gate for the web app, so every migrated scenario is proven there |
+| One OpenSpec change per capability (`migrate-<cap>-to-blazor-web`) | The loop | Holds the spec delta, tasks and evidence for one PR; a person reviews it, merges it, then it's archived |
+
 ## Where each step is described
 
 | Steps | Document |
