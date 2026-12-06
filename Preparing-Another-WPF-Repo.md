@@ -87,5 +87,5 @@ The repo is ready for its first web change, the web shell. After that, migrate o
 ## Related resources
 
 * [`AGENTS.md`](https://github.com/dertnius/OpenspecV1/blob/blazor-rewrite/AGENTS.md): every script's command line
-* [`scripts/`](https://github.com/dertnius/OpenspecV1/tree/blazor-rewrite/scripts): the four scripts (`New-WpfCharacterizationTests.ps1` lands with [#24](https://github.com/dertnius/OpenspecV1/pull/24)); run any of them with `Get-Help <script> -Full`
+* [`scripts/`](https://github.com/dertnius/OpenspecV1/tree/blazor-rewrite/scripts): the four scripts; run any of them with `Get-Help <script> -Full`
 * [[How to run the tests|Testing]]: how the tests and coverage gate work in ExpenseIt
