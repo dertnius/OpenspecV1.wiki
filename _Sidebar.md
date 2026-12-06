@@ -11,3 +11,7 @@
 **Testing**
 
 * [[How to run the tests|Testing]]
+
+**Blazor rewrite**
+
+* [[Migration status|Blazor-Migration]]
