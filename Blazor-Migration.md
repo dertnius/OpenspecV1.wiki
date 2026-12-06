@@ -9,6 +9,8 @@ and ships as one PR with screenshots as evidence. The process is in
 
 PRs #1 to #3 were stacked and reviewed together. Every PR so far is merged into `blazor-rewrite`.
 
+The WPF side has a visual baseline to compare each migrated screen with: [`testrun.pdf`](https://github.com/dertnius/OpenspecV1/blob/blazor-rewrite/WPF/evidence/baseline/testrun.pdf) shows every visible scenario of the real WPF app with its screenshots (change `add-wpf-ui-baseline-capture`, PR #12).
+
 | # | Change | Capability | PR | Status | Web tests | Web scenarios (auto / manual / WPF only) | Evidence |
 |---|---|---|---|---|---|---|---|
 | 1 | `add-blazor-web-shell` | `application-shell` | [#1](https://github.com/dertnius/OpenspecV1/pull/1) | Merged | 9 passed | 6 / 2 / 7 | [screenshots](https://github.com/dertnius/OpenspecV1/tree/blazor-rewrite/re-write/evidence/add-blazor-web-shell) |
@@ -19,6 +21,7 @@ PRs #1 to #3 were stacked and reviewed together. Every PR so far is merged into 
 | - | `record-migration-decisions` | decisions D1 to D4 for the remaining changes | [#6](https://github.com/dertnius/OpenspecV1/pull/6) | Merged into a dead branch; landed by #7 | n/a | n/a | none (docs only) |
 | - | `prepare-remaining-blazor-migrations` | lands D1 to D4, decides D5, adds `scripts/merge-stack.sh` and `scripts/run-migration.sh` (`skip_specs`) | [#7](https://github.com/dertnius/OpenspecV1/pull/7) | Merged | 35 passed (WPF 58 passed) | 32 / 0 / 8 (unchanged) | [screenshots](https://github.com/dertnius/OpenspecV1/tree/blazor-rewrite/re-write/evidence/prepare-remaining-blazor-migrations) |
 | 4 | `migrate-expense-line-items-to-blazor-web` | `expense-line-items`, the dialog, the Ctrl+K command bar (`application-shell` delta) | [#9](https://github.com/dertnius/OpenspecV1/pull/9) | Merged | 46 passed (WPF 58 passed) | 43 / 0 / 6 (all migrated so far) | [screenshots](https://github.com/dertnius/OpenspecV1/tree/migrate-expense-line-items-to-blazor-web/re-write/evidence/migrate-expense-line-items-to-blazor-web) |
+| - | `add-wpf-ui-baseline-capture` | WPF visual baseline: FlaUI UI tests of the real app, 58 scenarios, screenshots, PDF and video (`skip_specs`) | [#12](https://github.com/dertnius/OpenspecV1/pull/12) | Merged | n/a (WPF UI 58 passed, headless 58 passed) | n/a (WPF: 58 ui, 2 manual) | [baseline + PDF](https://github.com/dertnius/OpenspecV1/tree/blazor-rewrite/WPF/evidence/baseline) |
 
 The entry screen is complete with change 3. Tools, time and cost of this first run:
 [`docs/blazor-migration-run-report.md`](https://github.com/dertnius/OpenspecV1/blob/blazor-rewrite/docs/blazor-migration-run-report.md).
