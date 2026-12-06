@@ -15,3 +15,4 @@
 **Blazor rewrite**
 
 * [[Migration status|Blazor-Migration]]
+* [[Prepare another WPF repo|Preparing-Another-WPF-Repo]]

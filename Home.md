@@ -26,6 +26,7 @@ named `migrate-<capability>-to-blazor-web`.
 * **See what changed and when:** read the [[Specs changelog|Specs-Changelog]].
 * **Check the WPF app still behaves as specified:** [[Run the tests|Testing]].
 * **Follow the Blazor rewrite:** see the [[migration status|Blazor-Migration]], one row per migrated capability.
+* **Prepare another WPF repo the same way:** follow [[Prepare another WPF repo|Preparing-Another-WPF-Repo]], four scripts in order.
 
 ## Related resources
 
