@@ -1,6 +1,13 @@
 **OpenspecV1**
 
-- [[Home]]
-- [[Specs]]
-- [[Specs Changelog|Specs-Changelog]]
-- [[Testing]]
+* [[Home]]
+
+**Specs**
+
+* [[Specs reference|Specs]]
+* [[Specs changelog|Specs-Changelog]]
+* [[How to change a spec|How-to-Change-a-Spec]]
+
+**Testing**
+
+* [[How to run the tests|Testing]]
