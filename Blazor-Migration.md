@@ -47,3 +47,4 @@ Exact cost of each headless migration run, from `scripts/run-migration.sh`.
 
 | Change | PR | Result | Cost (USD) | Input | Output | Cache read | Cache write | Turns | Duration |
 |---|---|---|---|---|---|---|---|---|---|
+| `migrate-expense-line-items-to-blazor-web` | [#9](https://github.com/dertnius/OpenspecV1/pull/9) | succeeded | $4.96 | 117 | 73,380 | 9,397,656 | 201,212 | 136 | 13 min |
